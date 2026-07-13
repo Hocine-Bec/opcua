@@ -1,4 +1,4 @@
-module github.com/awcullen/opcua
+module github.com/Hocine-Bec/opcua
 
 go 1.22.0
 
