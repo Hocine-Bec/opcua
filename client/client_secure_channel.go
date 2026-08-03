@@ -279,8 +279,6 @@ func (ch *clientSecureChannel) Open(ctx context.Context) error {
 		return err
 	}
 
-		ch.endpointURL, ch.securityMode, ch.securityPolicyURI, len(ch.remoteCertificate), len(ch.localCertificate), ch.localPrivateKey == nil)
-
 	if len(ch.remoteCertificate) > 0 {
 		certs, err := x509.ParseCertificates(ch.remoteCertificate)
 		if err != nil || len(certs) == 0 {
@@ -306,7 +304,6 @@ func (ch *clientSecureChannel) Open(ctx context.Context) error {
 			ch.suppressCertificateChainIncomplete,
 			ch.suppressCertificateRevocationUnknown,
 		)
-	} else {
 	}
 
 	ch.conn, err = net.DialTimeout("tcp", remoteURL.Host, time.Duration(ch.connectTimeout)*time.Millisecond)
@@ -430,7 +427,6 @@ func (ch *clientSecureChannel) Open(ctx context.Context) error {
 	ch.remoteEncryptingKey = make([]byte, ch.securityPolicy.SymEncryptionKeySize())
 	ch.remoteInitializationVector = make([]byte, ch.securityPolicy.SymEncryptionBlockSize())
 
-		ch.securityMode, ch.localPrivateKey == nil, ch.remotePublicKey == nil)
 	switch ch.securityMode {
 	case ua.MessageSecurityModeSignAndEncrypt, ua.MessageSecurityModeSign:
 		if ch.localPrivateKey == nil {

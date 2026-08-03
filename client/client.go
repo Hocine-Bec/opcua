@@ -70,7 +70,6 @@ func Dial(ctx context.Context, endpointURL string, opts ...Option) (c *Client, e
 		if !canFallback {
 			return nil, discoveryErr
 		}
-			discoveryErr, cli.securityPolicyURI, cli.securityMode)
 		// endpointURL, securityPolicyURI, securityMode, serverCertificate stay as configured.
 	} else {
 		// Normal path: select the best matching endpoint from the discovery response.
@@ -104,8 +103,6 @@ func Dial(ctx context.Context, endpointURL string, opts ...Option) (c *Client, e
 		if selectedEndpoint == nil {
 			return nil, ua.BadSecurityModeRejected
 		}
-
-			selectedEndpoint.EndpointURL, selectedEndpoint.SecurityPolicyURI, selectedEndpoint.SecurityMode, len(selectedEndpoint.ServerCertificate))
 
 		cli.endpointURL = selectedEndpoint.EndpointURL
 		cli.securityPolicyURI = selectedEndpoint.SecurityPolicyURI
