@@ -13,7 +13,6 @@ import (
 	"crypto/x509"
 	"encoding/binary"
 	"fmt"
-	"log"
 	"os"
 	"sort"
 
@@ -71,7 +70,6 @@ func Dial(ctx context.Context, endpointURL string, opts ...Option) (c *Client, e
 		if !canFallback {
 			return nil, discoveryErr
 		}
-		log.Printf("[DIAL-DIAG] GetEndpoints failed (%v) — using pre-loaded server cert for direct connect (policy=%s mode=%v)",
 			discoveryErr, cli.securityPolicyURI, cli.securityMode)
 		// endpointURL, securityPolicyURI, securityMode, serverCertificate stay as configured.
 	} else {
@@ -83,9 +81,7 @@ func Dial(ctx context.Context, endpointURL string, opts ...Option) (c *Client, e
 
 		securityPolicyURI := cli.securityPolicyURI
 		securityMode := cli.securityMode
-		log.Printf("[DIAL-DIAG] pre-select: securityPolicyURI=%s securityMode=%v localCertLen=%d", securityPolicyURI, securityMode, len(cli.localCertificate))
 		if securityPolicyURI == ua.SecurityPolicyURIBestAvailable && len(cli.localCertificate) == 0 {
-			log.Printf("[DIAL-DIAG] localCertificate empty + BestAvailable policy → downgrading to None security")
 			securityPolicyURI = ua.SecurityPolicyURINone
 			securityMode = ua.MessageSecurityModeNone
 		}
@@ -106,11 +102,9 @@ func Dial(ctx context.Context, endpointURL string, opts ...Option) (c *Client, e
 			}
 		}
 		if selectedEndpoint == nil {
-			log.Printf("[DIAL-DIAG] no matching endpoint found for policy=%s mode=%v", securityPolicyURI, securityMode)
 			return nil, ua.BadSecurityModeRejected
 		}
 
-		log.Printf("[DIAL-DIAG] selected endpoint: URL=%s policy=%s mode=%v serverCertLen=%d",
 			selectedEndpoint.EndpointURL, selectedEndpoint.SecurityPolicyURI, selectedEndpoint.SecurityMode, len(selectedEndpoint.ServerCertificate))
 
 		cli.endpointURL = selectedEndpoint.EndpointURL
@@ -286,14 +280,12 @@ func (ch *Client) open(ctx context.Context) error {
 		for _, ep := range createSessionResponse.ServerEndpoints {
 			if ep.SecurityPolicyURI == ch.securityPolicyURI && ep.SecurityMode == ch.securityMode {
 				ch.userTokenPolicies = ep.UserIdentityTokens
-				log.Printf("[DIAL-DIAG] populated userTokenPolicies from CreateSession response (%d policies)", len(ch.userTokenPolicies))
 				break
 			}
 		}
 		// If no exact match, fall back to the first available endpoint's policies.
 		if len(ch.userTokenPolicies) == 0 && len(createSessionResponse.ServerEndpoints) > 0 {
 			ch.userTokenPolicies = createSessionResponse.ServerEndpoints[0].UserIdentityTokens
-			log.Printf("[DIAL-DIAG] populated userTokenPolicies from first endpoint in CreateSession response (%d policies)", len(ch.userTokenPolicies))
 		}
 	}
 
