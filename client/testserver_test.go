@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/awcullen/opcua/server"
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/server"
+	"github.com/Hocine-Bec/opcua/ua"
 	"golang.org/x/crypto/bcrypt"
 )
 

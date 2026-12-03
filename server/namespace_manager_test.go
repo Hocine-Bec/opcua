@@ -5,7 +5,7 @@ package server
 import (
 	"testing"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 )
 
 // Helper function to create a minimal test server

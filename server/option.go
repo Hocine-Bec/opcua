@@ -2,7 +2,7 @@
 
 package server
 
-import "github.com/awcullen/opcua/ua"
+import "github.com/Hocine-Bec/opcua/ua"
 
 // Option is a functional option to be applied to a server during initialization.
 type Option func(*Server) error
@@ -165,6 +165,22 @@ func WithUserNameIdentityAuthenticator(authenticator UserNameIdentityAuthenticat
 func WithAuthenticateUserNameIdentityFunc(f AuthenticateUserNameIdentityFunc) Option {
 	return func(srv *Server) error {
 		srv.userNameIdentityAuthenticator = f
+		return nil
+	}
+}
+
+// WithAuthenticateUserNameIdentityWithAddressFunc sets the authenticate func
+// for UserNameIdentity, which also gets the client's network address. It
+// replaces any func set with WithAuthenticateUserNameIdentityFunc.
+func WithAuthenticateUserNameIdentityWithAddressFunc(f AuthenticateUserNameIdentityWithAddressFunc) Option {
+	return func(srv *Server) error {
+		srv.userNameAuthenticatorWithAddress = f
+		// Also set the plain authenticator, which decides whether the
+		// endpoints offer user name sign-in; sign-in itself calls f.
+		srv.userNameIdentityAuthenticator = AuthenticateUserNameIdentityFunc(
+			func(userIdentity ua.UserNameIdentity, applicationURI string, endpointURL string) error {
+				return f(userIdentity, applicationURI, endpointURL, "")
+			})
 		return nil
 	}
 }

@@ -19,7 +19,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 	"github.com/djherbis/buffer"
 	"github.com/google/uuid"
 )
@@ -793,7 +793,9 @@ func (srv *Server) handleActivateSession(ch *serverSecureChannel, requestid uint
 		}
 
 	case ua.UserNameIdentity:
-		if auth := srv.userNameIdentityAuthenticator; auth != nil {
+		if f := srv.userNameAuthenticatorWithAddress; f != nil {
+			err = f(id, session.clientDescription.ApplicationURI, session.endpointURL, ch.conn.RemoteAddr().String())
+		} else if auth := srv.userNameIdentityAuthenticator; auth != nil {
 			err = auth.AuthenticateUserNameIdentity(id, session.clientDescription.ApplicationURI, session.endpointURL)
 		} else {
 			err = ua.BadIdentityTokenRejected

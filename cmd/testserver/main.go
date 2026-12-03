@@ -25,8 +25,8 @@ import (
 
 	_ "net/http/pprof"
 
-	"github.com/awcullen/opcua/server"
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/server"
+	"github.com/Hocine-Bec/opcua/ua"
 	"github.com/pkg/errors"
 	"golang.org/x/crypto/bcrypt"
 )

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	awcullen "github.com/awcullen/opcua/ua"
+	awcullen "github.com/Hocine-Bec/opcua/ua"
 	gopcua "github.com/gopcua/opcua/ua"
 )
 

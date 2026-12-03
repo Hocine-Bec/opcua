@@ -15,7 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 	"github.com/gammazero/workerpool"
 )
 
@@ -83,6 +83,7 @@ type Server struct {
 	allowSecurityPolicyNone              bool
 	anonymousIdentityAuthenticator       AnonymousIdentityAuthenticator
 	userNameIdentityAuthenticator        UserNameIdentityAuthenticator
+	userNameAuthenticatorWithAddress     AuthenticateUserNameIdentityWithAddressFunc
 	x509IdentityAuthenticator            X509IdentityAuthenticator
 	issuedIdentityAuthenticator          IssuedIdentityAuthenticator
 	rolesProvider                        RolesProvider

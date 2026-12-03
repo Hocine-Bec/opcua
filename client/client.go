@@ -16,7 +16,7 @@ import (
 	"os"
 	"sort"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 	"github.com/djherbis/buffer"
 )
 

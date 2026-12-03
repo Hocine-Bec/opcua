@@ -15,8 +15,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/awcullen/opcua/client"
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/client"
+	"github.com/Hocine-Bec/opcua/ua"
 )
 
 func ExampleClient_Read() {
