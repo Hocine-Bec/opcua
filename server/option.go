@@ -169,6 +169,22 @@ func WithAuthenticateUserNameIdentityFunc(f AuthenticateUserNameIdentityFunc) Op
 	}
 }
 
+// WithAuthenticateUserNameIdentityWithAddressFunc sets the authenticate func
+// for UserNameIdentity, which also gets the client's network address. It
+// replaces any func set with WithAuthenticateUserNameIdentityFunc.
+func WithAuthenticateUserNameIdentityWithAddressFunc(f AuthenticateUserNameIdentityWithAddressFunc) Option {
+	return func(srv *Server) error {
+		srv.userNameAuthenticatorWithAddress = f
+		// Also set the plain authenticator, which decides whether the
+		// endpoints offer user name sign-in; sign-in itself calls f.
+		srv.userNameIdentityAuthenticator = AuthenticateUserNameIdentityFunc(
+			func(userIdentity ua.UserNameIdentity, applicationURI string, endpointURL string) error {
+				return f(userIdentity, applicationURI, endpointURL, "")
+			})
+		return nil
+	}
+}
+
 // WithX509IdentityAuthenticator sets the authenticator for X509Identity.
 func WithX509IdentityAuthenticator(authenticator X509IdentityAuthenticator) Option {
 	return func(srv *Server) error {

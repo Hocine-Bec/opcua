@@ -30,6 +30,11 @@ func (f AuthenticateUserNameIdentityFunc) AuthenticateUserNameIdentity(userIdent
 	return f(userIdentity, applicationURI, endpointURL)
 }
 
+// AuthenticateUserNameIdentityWithAddressFunc authenticates UserNameIdentity
+// and also gets the client's network address (host:port), so a server can,
+// for example, slow down repeated failed sign-ins from one address.
+type AuthenticateUserNameIdentityWithAddressFunc func(userIdentity ua.UserNameIdentity, applicationURI string, endpointURL string, remoteAddr string) error
+
 // X509IdentityAuthenticator authenticates X509Identity.
 type X509IdentityAuthenticator interface {
 	// AuthenticateUser returns nil when user is authenticated, or BadUserAccessDenied otherwise.

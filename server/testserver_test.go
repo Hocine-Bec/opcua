@@ -7,6 +7,7 @@ import (
 	_ "embed"
 	"fmt"
 	"os"
+	"sync/atomic"
 
 	"github.com/awcullen/opcua/server"
 	"github.com/awcullen/opcua/ua"
@@ -21,6 +22,9 @@ var (
 	testnodeset []byte
 	dynamicNode server.Node
 )
+
+// lastSignInAddr is the client address the last user name sign-in came from.
+var lastSignInAddr atomic.Value
 
 func NewTestServer() (*server.Server, error) {
 
@@ -63,7 +67,7 @@ func NewTestServer() (*server.Server, error) {
 			// log.Printf("Login anonymous identity from %s\n", applicationURI)
 			return nil
 		}),
-		server.WithAuthenticateUserNameIdentityFunc(func(userIdentity ua.UserNameIdentity, applicationURI string, endpointURL string) error {
+		server.WithAuthenticateUserNameIdentityWithAddressFunc(func(userIdentity ua.UserNameIdentity, applicationURI string, endpointURL string, remoteAddr string) error {
 			valid := false
 			for _, user := range userids {
 				if user.UserName == userIdentity.UserName {
@@ -76,6 +80,7 @@ func NewTestServer() (*server.Server, error) {
 			if !valid {
 				return ua.BadUserAccessDenied
 			}
+			lastSignInAddr.Store(remoteAddr)
 			// log.Printf("Login %s from %s\n", userIdentity.UserName, applicationURI)
 			return nil
 		}),
