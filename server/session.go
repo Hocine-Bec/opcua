@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 )
 
 type publishOp struct {

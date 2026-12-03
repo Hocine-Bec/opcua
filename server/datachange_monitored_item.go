@@ -11,7 +11,7 @@ import (
 
 	"sync"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 	deque "github.com/gammazero/deque"
 )
 

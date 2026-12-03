@@ -19,7 +19,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/ua"
 	"github.com/djherbis/buffer"
 	"github.com/google/uuid"
 )

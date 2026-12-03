@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/awcullen/opcua/client"
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/client"
+	"github.com/Hocine-Bec/opcua/ua"
 )
 
 // The address-aware sign-in func gets the client's address: a user name

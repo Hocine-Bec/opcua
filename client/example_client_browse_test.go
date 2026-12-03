@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/awcullen/opcua/client"
-	"github.com/awcullen/opcua/ua"
+	"github.com/Hocine-Bec/opcua/client"
+	"github.com/Hocine-Bec/opcua/ua"
 )
 
 // This example demonstrates browsing the top-level 'Objects' folder of the server.
